@@ -1,10 +1,11 @@
 ---
 import Icono from './Icono.astro';
 import Dato from './Dato.astro';
-import { negocio, enlaceMapa, enlaceComoLlegar, esPendiente } from '../lib/negocio';
+import { negocio, enlaceMapa, enlaceComoLlegar } from '../lib/negocio';
 
 const { horario, ubicacion, domicilio } = negocio;
-const busqueda = esPendiente(ubicacion.direccion) ? ubicacion.mapaBusqueda : `${ubicacion.direccion}, ${ubicacion.referencia}`;
+// El mapa y "Cómo llegar" usan mapaBusqueda; ajústalo si el pin no cae en el salón
+const busqueda = ubicacion.mapaBusqueda;
 ---
 <section id="visitanos" class="bg-marfil py-16 md:py-28" aria-labelledby="titulo-visitanos">
   <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:gap-16 lg:px-12">
@@ -30,7 +31,8 @@ const busqueda = esPendiente(ubicacion.direccion) ? ubicacion.mapaBusqueda : `${
           <Icono nombre="map-pin" class="mt-0.5 size-6 text-tinta" />
           <dt class="font-medium">Ubicación</dt>
           <dd class="col-start-2 mt-1 text-tinta">
-            <Dato valor={ubicacion.direccion} />
+            <span class="block text-carbon"><Dato valor={ubicacion.direccion} /></span>
+            {ubicacion.indicaciones && <span class="block">{ubicacion.indicaciones}</span>}
             <span class="block">{ubicacion.referencia}</span>
             <a href={enlaceComoLlegar(busqueda)} target="_blank" rel="noopener" class="mt-3 inline-flex min-h-11 items-center gap-1.5 font-medium text-vino underline">
               Cómo llegar <Icono nombre="arrow-up-right" class="size-4" />
@@ -47,7 +49,7 @@ const busqueda = esPendiente(ubicacion.direccion) ? ubicacion.mapaBusqueda : `${
 
     <div data-revela="foto" class="marco relative min-h-[22rem] overflow-hidden bg-hueso md:min-h-[32rem]">
       <iframe
-        title={`Mapa de ubicación: ${ubicacion.referencia}`}
+        title={`Mapa de ubicación: ${ubicacion.direccion}, ${ubicacion.referencia}`}
         src={enlaceMapa(busqueda)}
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"

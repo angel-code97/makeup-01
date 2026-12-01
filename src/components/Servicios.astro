@@ -7,7 +7,7 @@ import { negocio } from '../lib/negocio';
 // La foto de cada categoría se elige en negocio.json ("foto": "carpeta/archivo.jpg" dentro de src/assets/fotos)
 const archivos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 const encuadre: Record<string, string> = {
-  unas: 'object-[50%_60%]',
+  unas: 'object-[50%_55%]',
   'cejas-pestanas': 'object-[82%_50%]',
   maquillaje: 'object-[50%_35%]',
 };

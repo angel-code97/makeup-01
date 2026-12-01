@@ -30,17 +30,10 @@
           "mensaje": "Hola, quiero cotizar uñas acrílicas"
         },
         {
-          "nombre": "Soft gel",
-          "precio": "300",
-          "desde": true,
-          "nota": "Depende del largo y el diseño",
-          "mensaje": "Hola, quiero cotizar uñas de soft gel"
-        },
-        {
           "nombre": "Acripie",
           "precio": "300",
           "desde": true,
-          "nota": "Depende del largo y el diseño",
+          "nota": "Depende del diseño",
           "mensaje": "Hola, quiero cotizar acripie"
         },
         {
@@ -52,12 +45,13 @@
         },
         {
           "nombre": "Pedicure",
-          "precio": "[PRECIO]",
-          "desde": true,
+          "precio": "300",
+          "desde": false,
+          "nota": "Incluye gel semipermanente en un solo tono",
           "mensaje": "Hola, quiero cotizar un pedicure"
         }
       ],
-      "foto": "unas/936821795_2244466026162204_5070405542365182834_n.jpg"
+      "foto": "unas/930922728_2195451751348989_490171064290949196_n.jpg"
     },
     {
       "id": "cejas-pestanas",
@@ -78,8 +72,9 @@
         },
         {
           "nombre": "Aplicación de pestañas",
-          "precio": "[PRECIO]",
+          "precio": "400",
           "desde": true,
+          "nota": "Depende del diseño",
           "mensaje": "Hola, quiero cotizar aplicación de pestañas"
         }
       ],
@@ -113,7 +108,7 @@
       "linea": "Para el día de tu boda",
       "precio": "3500",
       "incluye": [
-        "Maquillaje para novia",
+        "Peinado y maquillaje para novia",
         "Maquillaje para una persona extra (mamá u otra persona)",
         "Prueba de maquillaje (en caso de sesión de fotos)",
         "Aplicación de uñas",
@@ -129,7 +124,7 @@
       "linea": "Para tu fiesta de quince",
       "precio": "3500",
       "incluye": [
-        "Maquillaje para quinceañera",
+        "Peinado y maquillaje para quinceañera",
         "Maquillaje para una persona extra (mamá u otra persona)",
         "Prueba de maquillaje (en caso de sesión de fotos)",
         "Aplicación de uñas",
@@ -143,11 +138,10 @@
       "id": "graduacion",
       "nombre": "Graduación",
       "linea": "Para tu graduación",
-      "precio": "[PRECIO]",
-      "incluye": [
-        "[CONTENIDO DEL PAQUETE GRADUACIÓN]"
-      ],
-      "mensaje": "Hola, quiero cotizar el paquete de Graduación"
+      "destacado": "Descuentos especiales",
+      "incluye": [],
+      "nota": "Escríbenos por WhatsApp y te damos toda la información de tu paquete de graduación.",
+      "mensaje": "Hola, quiero información sobre el paquete de Graduación y sus descuentos"
     }
   ],
   "galeria": {
@@ -182,9 +176,10 @@
     }
   ],
   "ubicacion": {
-    "direccion": "[UBICACIÓN]",
+    "direccion": "Calle José María Morelos",
+    "indicaciones": "En la parte de atrás de la cancha deportiva",
     "referencia": "Huitzuco, Guerrero, México",
-    "mapaBusqueda": "Huitzuco de los Figueroa, Guerrero, México"
+    "mapaBusqueda": "Calle Morelos, Huitzuco de los Figueroa, Gro."
   },
   "domicilio": "Sí, el día de tu evento (opcional, en el paquete de Novia o XV años)"
 }
