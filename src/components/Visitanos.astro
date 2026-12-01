@@ -18,9 +18,9 @@ const busqueda = esPendiente(ubicacion.direccion) ? ubicacion.mapaBusqueda : `${
           <dd class="col-start-2 mt-1 text-tinta">
             <ul role="list" class="space-y-1">
               {horario.map((h) => (
-                <li class="flex flex-wrap gap-x-3 tabular-nums">
-                  <span><Dato valor={h.dias} /></span>
-                  <span><Dato valor={h.horas} /></span>
+                <li class="grid grid-cols-[7.75rem_1fr] gap-x-3 tabular-nums">
+                  <span class="text-carbon"><Dato valor={h.dias} /></span>
+                  <span class="whitespace-nowrap"><Dato valor={h.horas} /></span>
                 </li>
               ))}
             </ul>

@@ -173,8 +173,12 @@
   },
   "horario": [
     {
-      "dias": "[DÍAS]",
-      "horas": "[HORARIO]"
+      "dias": "Lunes a sábado",
+      "horas": "9:00 am – 7:00 pm"
+    },
+    {
+      "dias": "Domingo",
+      "horas": "9:00 am – 3:30 pm"
     }
   ],
   "ubicacion": {

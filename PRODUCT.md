@@ -38,8 +38,8 @@ Un solo lugar y una sola profesional para todo el arreglo: uñas, cejas, pestañ
 - Paquetes para eventos: Novia, XV años y Graduación (contenido pendiente). Son la línea de mayor ingreso y deben destacar.
 - Cada servicio y paquete abre WhatsApp (`wa.me`) con un mensaje prellenado y codificado.
 - Textos en español de México, cercanos y claros.
-- Datos confirmados (en `negocio.json`): WhatsApp 52 733 127 1009; Facebook e Instagram (@nellymakeup_nails); precios: uñas desde $300 (según largo y diseño), gel semipermanente desde $140 (un tono; extras con costo), diseño de ceja $200, ceja HD $280, maquillaje y peinado social $850, maquillaje y peinado XV/novia $1,200; paquete Novia / XV años $3,500 (maquillaje de la festejada + persona extra, prueba de maquillaje, uñas, kit de retoque, diseño de cejas, domicilio opcional el día del evento).
-- Pendientes (marcadores visibles): precio de pedicure y de aplicación de pestañas, paquete de Graduación (precio y contenido), horario y dirección exacta.
+- Datos confirmados (en `negocio.json`): horario lunes a sábado 9:00–19:00 y domingo 9:00–15:30; WhatsApp 52 733 127 1009; Facebook e Instagram (@nellymakeup_nails); precios: uñas desde $300 (según largo y diseño), gel semipermanente desde $140 (un tono; extras con costo), diseño de ceja $200, ceja HD $280, maquillaje y peinado social $850, maquillaje y peinado XV/novia $1,200; paquete Novia / XV años $3,500 (maquillaje de la festejada + persona extra, prueba de maquillaje, uñas, kit de retoque, diseño de cejas, domicilio opcional el día del evento).
+- Pendientes (marcadores visibles): precio de pedicure y de aplicación de pestañas, paquete de Graduación (precio y contenido), dirección exacta.
 - Pie de página con el crédito "Hecho por Kódex Studio" enlazado a https://kodexstudio.com.mx/.
 
 ## Brand Commitments
