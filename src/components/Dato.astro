@@ -1,0 +1,8 @@
+---
+import { esPendiente } from '../lib/negocio';
+/** Muestra un dato del JSON; si sigue siendo un marcador, lo deja visible para llenarlo después. */
+interface Props { valor: string; prefijo?: string }
+const { valor, prefijo = '' } = Astro.props;
+const pendiente = esPendiente(valor);
+---
+{prefijo}{pendiente ? <span class="dato-pendiente">{valor}</span> : valor}

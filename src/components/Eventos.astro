@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Dato from './Dato.astro';
+import Precio from './Precio.astro';
+import paleta from '../assets/img/paleta.jpg';
+import { negocio } from '../lib/negocio';
+---
+<section id="eventos" class="sobre-carbon relative isolate overflow-hidden bg-carbon py-20 text-marfil md:py-32" aria-labelledby="titulo-eventos">
+  <Image
+    src={paleta}
+    alt=""
+    widths={[640, 1200, 1600]}
+    quality={55}
+    sizes="100vw"
+    class="absolute inset-0 -z-10 size-full object-cover object-[50%_55%] opacity-80"
+  />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-carbon/90 via-carbon/55 to-carbon/90" aria-hidden="true"></div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
+    <div class="max-w-3xl" data-revela>
+      <h2 id="titulo-eventos" class="display text-[clamp(2.6rem,11vw,5.6rem)]">
+        Paquetes para tu <em class="text-tinta-clara">evento</em>
+      </h2>
+      <p class="mt-5 max-w-[44ch] text-[1.08rem] text-tinta-clara md:text-xl">
+        Para los días que se recuerdan toda la vida. Escríbenos la fecha de tu evento y armamos tu cotización.
+      </p>
+    </div>
+
+    <ol class="mt-12 grid gap-6 md:mt-20 lg:grid-cols-3 lg:gap-8" role="list" data-revela-grupo>
+      {negocio.paquetes.map((p, i) => (
+        <li data-revela class:list={['invitacion sobre-claro relative bg-marfil-claro p-2.5 text-carbon', i === 1 && 'lg:-translate-y-8']}>
+          <div class="flex h-full flex-col items-center border border-carbon/20 px-6 pt-10 pb-7 text-center md:px-8">
+            <h3 class="display text-[clamp(3rem,13vw,4.2rem)] italic leading-none lg:text-[3.3rem]">{p.nombre}</h3>
+            <p class="rotulo mt-4 text-[0.7rem] text-tinta">{p.linea}</p>
+
+            <svg class="my-7 h-3 w-24 text-carbon/40" viewBox="0 0 96 12" aria-hidden="true">
+              <path d="M0 6h40M56 6h40" stroke="currentColor" stroke-width="1" />
+              <path d="M48 1l5 5-5 5-5-5z" fill="currentColor" />
+            </svg>
+
+            <p class="display text-[2.2rem] leading-none tabular-nums"><Precio precio={p.precio} desde={false} /></p>
+            <p class="mt-6 text-[0.95rem] font-medium">Incluye</p>
+            <ul class="mt-3 w-full space-y-2 text-left text-[0.98rem] leading-snug text-tinta" role="list">
+              {p.incluye.map((linea) => (
+                <li class="flex gap-3">
+                  <svg class="mt-[0.45em] size-2 shrink-0 text-vino" viewBox="0 0 8 8" aria-hidden="true"><path d="M4 0l4 4-4 4-4-4z" fill="currentColor" /></svg>
+                  <span><Dato valor={linea} /></span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-auto w-full pt-9">
+              <BotonWhatsApp mensaje={p.mensaje} class="w-full" etiqueta={`Cotizar mi evento: paquete ${p.nombre}, por WhatsApp`}>
+                Cotizar mi evento
+              </BotonWhatsApp>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .invitacion {
+    border-radius: 2px;
+  }
+</style>

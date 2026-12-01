@@ -1,0 +1,18 @@
+---
+/** Íconos SVG de src/icons (Lucide y Simple Icons), en línea y con el color del texto. */
+interface Props {
+  nombre: 'whatsapp' | 'facebook' | 'instagram' | 'clock' | 'map-pin' | 'house' | 'arrow-up-right' | 'sparkles' | 'calendar-heart';
+  class?: string;
+}
+const { nombre, class: clase = 'size-5' } = Astro.props;
+const archivos = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const fuente = archivos[`../icons/${nombre}.svg`] ?? '';
+const esMarca = nombre === 'whatsapp' || nombre === 'facebook' || nombre === 'instagram';
+const svg = fuente
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/<title>[\s\S]*?<\/title>/, '')
+  .replace(/\s(width|height|class)="[^"]*"/g, '')
+  .replace('<svg', `<svg class="${clase}" aria-hidden="true" focusable="false"${esMarca ? ' fill="currentColor"' : ''}`)
+  .replace(/stroke-width="2"/, 'stroke-width="1.5"');
+---
+<Fragment set:html={svg} />

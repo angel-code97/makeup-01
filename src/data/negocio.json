@@ -1,0 +1,186 @@
+{
+  "negocio": {
+    "nombre": "Nelly's",
+    "subnombre": "Makeup & Nails",
+    "titular": "Uñas, cejas y maquillaje en Huitzuco",
+    "frase": "Diseños que se notan, detalles que te hacen sentir tú.",
+    "duena": "Maquillista y manicurista profesional",
+    "ciudad": "Huitzuco, Guerrero"
+  },
+  "whatsapp": {
+    "numero": "527331271009",
+    "mensajeCita": "Hola, quiero agendar una cita",
+    "mensajeGeneral": "Hola, quiero información sobre sus servicios"
+  },
+  "redes": {
+    "facebook": "https://www.facebook.com/profile.php?id=61574959739277",
+    "instagram": "https://www.instagram.com/nellymakeup_nails/"
+  },
+  "servicios": [
+    {
+      "id": "unas",
+      "categoria": "Uñas",
+      "descripcion": "Desde un gel sencillo hasta un set de acrílico con diseño.",
+      "items": [
+        {
+          "nombre": "Uñas acrílicas",
+          "precio": "300",
+          "desde": true,
+          "nota": "Depende del largo y el diseño",
+          "mensaje": "Hola, quiero cotizar uñas acrílicas"
+        },
+        {
+          "nombre": "Soft gel",
+          "precio": "300",
+          "desde": true,
+          "nota": "Depende del largo y el diseño",
+          "mensaje": "Hola, quiero cotizar uñas de soft gel"
+        },
+        {
+          "nombre": "Acripie",
+          "precio": "300",
+          "desde": true,
+          "nota": "Depende del largo y el diseño",
+          "mensaje": "Hola, quiero cotizar acripie"
+        },
+        {
+          "nombre": "Gel semipermanente",
+          "precio": "140",
+          "desde": true,
+          "nota": "Un solo tono; diseño, pedrería y efectos tienen costo extra",
+          "mensaje": "Hola, quiero cotizar gel semipermanente"
+        },
+        {
+          "nombre": "Pedicure",
+          "precio": "[PRECIO]",
+          "desde": true,
+          "mensaje": "Hola, quiero cotizar un pedicure"
+        }
+      ],
+      "foto": "unas/936821795_2244466026162204_5070405542365182834_n.jpg"
+    },
+    {
+      "id": "cejas-pestanas",
+      "categoria": "Cejas y pestañas",
+      "descripcion": "Diseño y definición para tu mirada.",
+      "items": [
+        {
+          "nombre": "Diseño de ceja",
+          "precio": "200",
+          "desde": false,
+          "mensaje": "Hola, quiero agendar un diseño de ceja"
+        },
+        {
+          "nombre": "Ceja HD",
+          "precio": "280",
+          "desde": false,
+          "mensaje": "Hola, quiero agendar ceja HD"
+        },
+        {
+          "nombre": "Aplicación de pestañas",
+          "precio": "[PRECIO]",
+          "desde": true,
+          "mensaje": "Hola, quiero cotizar aplicación de pestañas"
+        }
+      ],
+      "foto": "cejas-pestanas/936458721_1811997826691473_8367148586317378040_n.jpg"
+    },
+    {
+      "id": "maquillaje",
+      "categoria": "Maquillaje y peinado",
+      "descripcion": "Para una fiesta, una sesión de fotos o un día especial.",
+      "items": [
+        {
+          "nombre": "Maquillaje y peinado social",
+          "precio": "850",
+          "desde": false,
+          "mensaje": "Hola, quiero cotizar maquillaje social con peinado"
+        },
+        {
+          "nombre": "Maquillaje y peinado XV / novia",
+          "precio": "1200",
+          "desde": false,
+          "mensaje": "Hola, quiero cotizar maquillaje y peinado para quinceañera o novia"
+        }
+      ],
+      "foto": "maquillaje/813372592_122203114094831991_2251565267286900874_n.jpg"
+    }
+  ],
+  "paquetes": [
+    {
+      "id": "novia",
+      "nombre": "Novia",
+      "linea": "Para el día de tu boda",
+      "precio": "3500",
+      "incluye": [
+        "Maquillaje para novia",
+        "Maquillaje para una persona extra (mamá u otra persona)",
+        "Prueba de maquillaje (en caso de sesión de fotos)",
+        "Aplicación de uñas",
+        "Pequeño kit de retoque",
+        "Diseño de cejas",
+        "Servicio a domicilio el día de tu evento (opcional)"
+      ],
+      "mensaje": "Hola, quiero cotizar el paquete de Novia para mi boda"
+    },
+    {
+      "id": "xv",
+      "nombre": "XV años",
+      "linea": "Para tu fiesta de quince",
+      "precio": "3500",
+      "incluye": [
+        "Maquillaje para quinceañera",
+        "Maquillaje para una persona extra (mamá u otra persona)",
+        "Prueba de maquillaje (en caso de sesión de fotos)",
+        "Aplicación de uñas",
+        "Pequeño kit de retoque",
+        "Diseño de cejas",
+        "Servicio a domicilio el día de tu evento (opcional)"
+      ],
+      "mensaje": "Hola, quiero cotizar el paquete de XV años"
+    },
+    {
+      "id": "graduacion",
+      "nombre": "Graduación",
+      "linea": "Para tu graduación",
+      "precio": "[PRECIO]",
+      "incluye": [
+        "[CONTENIDO DEL PAQUETE GRADUACIÓN]"
+      ],
+      "mensaje": "Hola, quiero cotizar el paquete de Graduación"
+    }
+  ],
+  "galeria": {
+    "espaciosSiFaltanFotos": 2,
+    "categorias": [
+      {
+        "id": "unas",
+        "nombre": "Uñas"
+      },
+      {
+        "id": "cejas-pestanas",
+        "nombre": "Cejas y pestañas"
+      },
+      {
+        "id": "maquillaje",
+        "nombre": "Maquillaje"
+      },
+      {
+        "id": "peinados",
+        "nombre": "Peinados"
+      }
+    ]
+  },
+  "horario": [
+    {
+      "dias": "[DÍAS]",
+      "horas": "[HORARIO]"
+    }
+  ],
+  "ubicacion": {
+    "direccion": "[UBICACIÓN]",
+    "referencia": "Huitzuco, Guerrero, México",
+    "mapaBusqueda": "Huitzuco de los Figueroa, Guerrero, México"
+  },
+  "domicilio": "Sí, el día de tu evento (opcional, en el paquete de Novia o XV años)"
+}

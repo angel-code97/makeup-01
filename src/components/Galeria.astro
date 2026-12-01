@@ -1,0 +1,187 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Icono from './Icono.astro';
+import { negocio } from '../lib/negocio';
+
+/*
+  Fotos de trabajos: colócalas en src/assets/fotos/<categoria>/ (unas, cejas-pestanas,
+  maquillaje, peinados). Astro las optimiza solas (tamaño, formato y lazy loading).
+  Se muestran todas; una categoría sin fotos muestra "espaciosSiFaltanFotos" espacios marcados.
+  Tocar una foto la abre en grande (Visor.astro).
+*/
+const archivos = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/fotos/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
+  { eager: true },
+);
+
+const { categorias, espaciosSiFaltanFotos } = negocio.galeria;
+
+type Pieza =
+  | { tipo: 'foto'; categoria: string; nombre: string; src: ImageMetadata; grande: string }
+  | { tipo: 'espacio'; categoria: string; nombre: string };
+
+const piezasPorCategoria = await Promise.all(categorias.map(async (cat) => {
+  const fotos: Pieza[] = await Promise.all(
+    Object.entries(archivos)
+      .filter(([ruta]) => ruta.split('/').at(-2) === cat.id)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(async ([, mod]) => {
+        const grande = await getImage({ src: mod.default, width: Math.min(1600, mod.default.width), format: 'webp', quality: 82 });
+        return { tipo: 'foto' as const, categoria: cat.id, nombre: cat.nombre, src: mod.default, grande: grande.src };
+      }),
+  );
+  const faltan = fotos.length === 0 ? espaciosSiFaltanFotos : 0;
+  const espacios: Pieza[] = Array.from({ length: faltan }, () => ({ tipo: 'espacio', categoria: cat.id, nombre: cat.nombre }));
+  return [...fotos, ...espacios];
+}));
+
+// Intercala categorías para que "Todo" se vea variado
+const piezas: Pieza[] = [];
+const largo = Math.max(...piezasPorCategoria.map((p) => p.length));
+for (let i = 0; i < largo; i++) for (const grupo of piezasPorCategoria) if (grupo[i]) piezas.push(grupo[i]);
+
+const filtros = [{ id: 'todo', nombre: 'Todo' }, ...categorias];
+---
+<section id="trabajos" class="bg-hueso py-16 md:py-28" aria-labelledby="titulo-trabajos">
+  <div class="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
+    <div class="grid gap-5 md:grid-cols-2 md:items-end" data-revela>
+      <h2 id="titulo-trabajos" class="display text-[clamp(2.5rem,10vw,5rem)]">Trabajos</h2>
+      <p class="max-w-[40ch] text-tinta md:justify-self-end md:pb-2">
+        Uñas, cejas, pestañas, maquillaje y peinados hechos en el salón. Toca una foto para verla en grande.
+      </p>
+    </div>
+
+    <div class="-mx-4 mt-8 flex overflow-x-auto pl-4 md:mx-0 md:mt-12 md:pl-0" data-filtros>
+      <div class="relative inline-flex shrink-0 rounded-full border border-carbon/20 bg-marfil-claro/60 p-1" role="group" aria-label="Filtrar trabajos por categoría">
+        <span class="filtro-pastilla absolute top-1 bottom-1 left-0 rounded-full bg-vino" aria-hidden="true"></span>
+        {filtros.map((f, i) => (
+          <button
+            type="button"
+            data-filtro={f.id}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            class="filtro relative z-10 min-h-11 whitespace-nowrap rounded-full px-3 text-[0.88rem] font-medium text-carbon/75 transition-colors aria-pressed:text-marfil sm:px-5"
+          >
+            {f.nombre}
+          </button>
+        ))}
+      </div>
+      <span class="block w-4 shrink-0 md:hidden" aria-hidden="true"></span>
+    </div>
+
+    <ul class="mt-8 grid grid-cols-2 gap-x-3 gap-y-5 md:mt-12 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4" role="list" data-galeria data-revela-grupo>
+      {piezas.map((p) => (
+        <li data-categoria={p.categoria} class="pieza">
+          <figure data-revela="foto">
+            {p.tipo === 'foto' ? (
+              <button
+                type="button"
+                class="miniatura marco group relative block aspect-[4/5] w-full cursor-zoom-in bg-marfil"
+                data-visor="galeria"
+                data-visor-src={p.grande}
+                data-visor-alt={`Trabajo de ${p.nombre.toLowerCase()} de Nelly's Makeup & Nails`}
+                data-visor-titulo={p.nombre}
+                aria-label={`Ver en grande: trabajo de ${p.nombre.toLowerCase()}`}
+              >
+                <Image
+                  src={p.src}
+                  alt={`Trabajo de ${p.nombre.toLowerCase()} de Nelly's Makeup & Nails`}
+                  widths={[360, 560, 800]}
+                  sizes="(min-width: 1024px) 23vw, (min-width: 768px) 30vw, 46vw"
+                  loading="lazy"
+                  decoding="async"
+                  class="size-full object-cover transition-transform duration-700 ease-[var(--ease-salida)] group-hover:scale-[1.04]"
+                />
+                <span class="lupa pointer-events-none absolute right-2.5 bottom-2.5 grid size-9 place-items-center rounded-full bg-carbon/55 text-marfil" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="size-4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </button>
+            ) : (
+              <div class="marco espacio flex aspect-[4/5] flex-col items-center justify-center gap-3 px-3 text-center text-tinta">
+                <Icono nombre="sparkles" class="size-6 text-tinta" />
+                <span class="dato-pendiente">[FOTO DE {p.nombre.toUpperCase()}]</span>
+              </div>
+            )}
+            <figcaption class="rotulo mt-2.5 text-[0.66rem] text-tinta">{p.nombre}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .espacio {
+    background:
+      radial-gradient(circle at 50% 30%, rgb(255 255 255 / 0.55), transparent 65%),
+      var(--color-marfil);
+    outline: 1px dashed rgb(21 17 15 / 0.25);
+    outline-offset: -8px;
+    border-radius: 1rem;
+  }
+  .filtro-pastilla {
+    width: 0;
+    box-shadow: 0 4px 14px -6px rgb(107 30 46 / 0.6);
+    transition:
+      transform 0.5s var(--ease-salida),
+      width 0.5s var(--ease-salida);
+  }
+  .pieza {
+    transition:
+      opacity 0.35s var(--ease-salida),
+      transform 0.5s var(--ease-salida),
+      filter 0.35s var(--ease-salida);
+  }
+  .pieza.saliendo {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(3px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .filtro-pastilla, .pieza { transition: none; }
+  }
+</style>
+
+<script>
+  const contenedor = document.querySelector<HTMLElement>('[data-filtros]');
+  const pastilla = contenedor?.querySelector<HTMLElement>('.filtro-pastilla');
+  const botones = Array.from(contenedor?.querySelectorAll<HTMLButtonElement>('[data-filtro]') ?? []);
+  const piezas = Array.from(document.querySelectorAll<HTMLElement>('[data-galeria] > li'));
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function moverPastilla(boton: HTMLButtonElement) {
+    if (!pastilla) return;
+    pastilla.style.width = `${boton.offsetWidth}px`;
+    pastilla.style.transform = `translateX(${boton.offsetLeft}px)`;
+  }
+
+  function filtrar(id: string) {
+    const aplicar = () => {
+      piezas.forEach((p) => {
+        p.hidden = id !== 'todo' && p.dataset.categoria !== id;
+        p.classList.remove('saliendo');
+      });
+    };
+    if (sinMovimiento.matches) return aplicar();
+    piezas.forEach((p) => p.classList.add('saliendo'));
+    window.setTimeout(aplicar, 220);
+  }
+
+  botones.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+      moverPastilla(boton);
+      filtrar(boton.dataset.filtro ?? 'todo');
+    });
+  });
+
+  const activo = () => botones.find((b) => b.getAttribute('aria-pressed') === 'true') ?? botones[0];
+  // Primera colocación sin transición para que la pastilla no "crezca" al cargar
+  if (pastilla && activo()) {
+    pastilla.style.transition = 'none';
+    moverPastilla(activo());
+    pastilla.getBoundingClientRect();
+    pastilla.style.transition = '';
+  }
+  document.fonts?.ready.then(() => activo() && moverPastilla(activo()));
+  window.addEventListener('resize', () => activo() && moverPastilla(activo()));
+</script>

@@ -1,0 +1,36 @@
+---
+import Icono from './Icono.astro';
+import { enlaceWhatsApp, negocio } from '../lib/negocio';
+---
+<a
+  href={enlaceWhatsApp(negocio.whatsapp.mensajeCita)}
+  target="_blank"
+  rel="noopener"
+  class="flotante fixed z-50 flex size-15 items-center justify-center rounded-full bg-vino text-marfil no-underline"
+  aria-label="Escríbenos por WhatsApp para agendar tu cita"
+>
+  <Icono nombre="whatsapp" class="size-7" />
+</a>
+
+<style>
+  .flotante {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    box-shadow:
+      0 10px 24px -8px rgb(21 17 15 / 0.55),
+      0 0 0 4px rgb(250 246 241 / 0.9);
+    transition: transform 0.35s var(--ease-salida), box-shadow 0.35s var(--ease-salida);
+  }
+  .flotante:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 30px -8px rgb(21 17 15 / 0.6),
+      0 0 0 4px rgb(250 246 241 / 0.9);
+  }
+  @media (min-width: 768px) {
+    .flotante {
+      right: max(2rem, env(safe-area-inset-right));
+      bottom: max(2rem, env(safe-area-inset-bottom));
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import Icono from './Icono.astro';
+import { enlaceWhatsApp } from '../lib/negocio';
+interface Props {
+  mensaje: string;
+  variante?: 'principal' | 'linea' | 'linea-clara';
+  tamano?: 'normal' | 'grande';
+  class?: string;
+  etiqueta?: string;
+}
+const { mensaje, variante = 'principal', tamano = 'normal', class: clase = '', etiqueta } = Astro.props;
+---
+<a
+  href={enlaceWhatsApp(mensaje)}
+  target="_blank"
+  rel="noopener"
+  class:list={['boton', `boton-${variante}`, tamano === 'grande' && 'boton-grande', clase]}
+  aria-label={etiqueta}
+>
+  <Icono nombre="whatsapp" class="size-[1.15em] shrink-0" />
+  <span><slot /></span>
+</a>

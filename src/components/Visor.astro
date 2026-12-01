@@ -1,0 +1,223 @@
+---
+/*
+  Visor de fotos en grande. Cualquier botón con data-visor-src lo abre;
+  los que comparten data-visor="grupo" se recorren con las flechas
+  (solo los visibles, para respetar el filtro de la galería).
+*/
+---
+<dialog id="visor" class="visor sobre-carbon" aria-label="Foto en grande">
+  <div class="visor-escenario" data-visor-escenario>
+    <figure class="visor-figura">
+      <img data-visor-img alt="" decoding="async" />
+      <figcaption class="visor-pie">
+        <span class="rotulo text-[0.68rem] text-marfil/85" data-visor-titulo></span>
+        <span class="text-sm tabular-nums text-tinta-clara" data-visor-cuenta></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <button type="button" class="visor-boton visor-cerrar" data-visor-cerrar aria-label="Cerrar foto">
+    <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+  </button>
+  <button type="button" class="visor-boton visor-anterior" data-visor-anterior aria-label="Foto anterior">
+    <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+  <button type="button" class="visor-boton visor-siguiente" data-visor-siguiente aria-label="Foto siguiente">
+    <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+</dialog>
+
+<style>
+  .visor {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(21 17 15 / 0.96);
+    color: var(--color-marfil);
+    overscroll-behavior: contain;
+  }
+  .visor::backdrop {
+    background: rgb(21 17 15 / 0.6);
+  }
+  .visor[open] {
+    display: grid;
+    animation: visor-entra 0.35s var(--ease-salida);
+  }
+  .visor-escenario {
+    display: grid;
+    place-items: center;
+    padding: 4.5rem 1rem 1.5rem;
+    min-height: 0;
+    touch-action: pan-y;
+  }
+  .visor-figura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: min(100%, 64rem);
+  }
+  .visor-figura img {
+    max-width: 100%;
+    max-height: calc(100svh - 9.5rem);
+    width: auto;
+    height: auto;
+    border-radius: 0.75rem;
+    object-fit: contain;
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
+    transition: opacity 0.25s var(--ease-salida), transform 0.35s var(--ease-salida);
+  }
+  .visor-figura img.cambiando {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  .visor-pie {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .visor-boton {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    border: 1px solid rgb(250 246 241 / 0.35);
+    background: rgb(21 17 15 / 0.55);
+    color: var(--color-marfil);
+    transition: background-color 0.25s var(--ease-salida), color 0.25s var(--ease-salida);
+  }
+  .visor-boton:hover {
+    background: var(--color-nude);
+    color: var(--color-carbon);
+  }
+  .visor-boton[hidden] { display: none; }
+  .visor-cerrar {
+    top: max(1rem, env(safe-area-inset-top));
+    right: max(1rem, env(safe-area-inset-right));
+  }
+  .visor-anterior,
+  .visor-siguiente {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .visor-anterior { left: max(1rem, env(safe-area-inset-left)); }
+  .visor-siguiente { right: max(1rem, env(safe-area-inset-right)); }
+  @media (min-width: 768px) {
+    .visor-escenario { padding: 4.5rem 6rem 2rem; }
+    .visor-anterior,
+    .visor-siguiente {
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+    .visor-anterior { left: 1.5rem; }
+    .visor-siguiente { right: 1.5rem; }
+  }
+  @keyframes visor-entra {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .visor[open], .visor-figura img { animation: none; transition: none; }
+  }
+</style>
+
+<script>
+  const visor = document.getElementById('visor') as HTMLDialogElement | null;
+  if (visor) {
+    const img = visor.querySelector<HTMLImageElement>('[data-visor-img]')!;
+    const titulo = visor.querySelector<HTMLElement>('[data-visor-titulo]')!;
+    const cuenta = visor.querySelector<HTMLElement>('[data-visor-cuenta]')!;
+    const anterior = visor.querySelector<HTMLButtonElement>('[data-visor-anterior]')!;
+    const siguiente = visor.querySelector<HTMLButtonElement>('[data-visor-siguiente]')!;
+    let grupo: HTMLElement[] = [];
+    let actual = 0;
+    let origen: HTMLElement | null = null;
+
+    const visible = (el: HTMLElement) => !el.closest('[hidden]');
+
+    function mostrar(indice: number, animar = true) {
+      const el = grupo[indice];
+      if (!el) return;
+      actual = indice;
+      const aplicar = () => {
+        img.src = el.dataset.visorSrc ?? '';
+        img.alt = el.dataset.visorAlt ?? '';
+        img.classList.remove('cambiando');
+      };
+      if (animar && visor!.open) {
+        img.classList.add('cambiando');
+        window.setTimeout(aplicar, 180);
+      } else {
+        aplicar();
+      }
+      titulo.textContent = el.dataset.visorTitulo ?? '';
+      const varias = grupo.length > 1;
+      cuenta.textContent = varias ? `${indice + 1} / ${grupo.length}` : '';
+      anterior.hidden = !varias;
+      siguiente.hidden = !varias;
+      // Precarga la vecina para que el cambio sea inmediato
+      const vecina = grupo[(indice + 1) % grupo.length];
+      if (vecina?.dataset.visorSrc) new Image().src = vecina.dataset.visorSrc;
+    }
+
+    function abrir(el: HTMLElement) {
+      const nombre = el.dataset.visor;
+      grupo = nombre
+        ? Array.from(document.querySelectorAll<HTMLElement>(`[data-visor="${nombre}"]`)).filter(visible)
+        : [el];
+      origen = el;
+      mostrar(Math.max(0, grupo.indexOf(el)), false);
+      document.documentElement.style.overflow = 'hidden';
+      visor!.showModal();
+    }
+
+    const mover = (paso: number) => {
+      if (grupo.length < 2) return;
+      mostrar((actual + paso + grupo.length) % grupo.length);
+    };
+
+    document.addEventListener('click', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-visor-src]');
+      if (el) {
+        e.preventDefault();
+        abrir(el);
+      }
+    });
+
+    anterior.addEventListener('click', () => mover(-1));
+    siguiente.addEventListener('click', () => mover(1));
+    visor.querySelector('[data-visor-cerrar]')!.addEventListener('click', () => visor.close());
+
+    // Tocar fuera de la foto cierra
+    visor.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === visor || t.matches('[data-visor-escenario]')) visor.close();
+    });
+
+    visor.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mover(-1);
+      if (e.key === 'ArrowRight') mover(1);
+    });
+
+    let inicioX = 0;
+    visor.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+    visor.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - inicioX;
+      if (Math.abs(dx) > 50) mover(dx < 0 ? 1 : -1);
+    });
+
+    visor.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      img.removeAttribute('src');
+      origen?.focus();
+    });
+  }
+</script>

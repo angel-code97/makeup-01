@@ -1,0 +1,9 @@
+---
+import { esPendiente } from '../lib/negocio';
+/** Precio en pesos: "desde $300" o "$200"; si falta, deja el marcador visible. */
+interface Props { precio: string; desde?: boolean }
+const { precio, desde = true } = Astro.props;
+const pendiente = esPendiente(precio);
+const cifra = pendiente ? precio : Number(precio).toLocaleString('es-MX');
+---
+{desde && 'desde '}${pendiente ? <span class="dato-pendiente">{cifra}</span> : cifra}

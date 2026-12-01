@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import Servicios from '../components/Servicios.astro';
+import Eventos from '../components/Eventos.astro';
+import Galeria from '../components/Galeria.astro';
+import Visitanos from '../components/Visitanos.astro';
+import Pie from '../components/Pie.astro';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import Visor from '../components/Visor.astro';
+import { negocio } from '../lib/negocio';
+
+const { nombre, subnombre, ciudad } = negocio.negocio;
+---
+<Base
+  titulo={`${nombre} ${subnombre} · Uñas, cejas, pestañas y maquillaje en ${ciudad}`}
+  descripcion={`Uñas acrílicas, soft gel, cejas, pestañas, maquillaje y peinado en ${ciudad}. Paquetes para novia, XV años y graduación. Agenda por WhatsApp.`}
+>
+  <Portada />
+  <main>
+    <Servicios />
+    <Eventos />
+    <Galeria />
+    <Visitanos />
+  </main>
+  <Pie />
+  <WhatsAppFlotante />
+  <Visor />
+</Base>

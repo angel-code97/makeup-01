@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import { negocio } from '../lib/negocio';
+interface Props { titulo: string; descripcion: string }
+const { titulo, descripcion } = Astro.props;
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#15110f" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={`${negocio.negocio.nombre} ${negocio.negocio.subnombre}`} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Revela al entrar en pantalla; los hijos de [data-revela-grupo] se escalonan
+      document.querySelectorAll<HTMLElement>('[data-revela-grupo]').forEach((grupo) => {
+        grupo.querySelectorAll<HTMLElement>('[data-revela]').forEach((el, i) => {
+          el.style.setProperty('--retraso', `${Math.min(i, 6) * 90}ms`);
+        });
+      });
+      const elementos = document.querySelectorAll<HTMLElement>('[data-revela]');
+      if (!('IntersectionObserver' in window)) {
+        elementos.forEach((el) => el.classList.add('visible'));
+      } else {
+        const observador = new IntersectionObserver(
+          (entradas) => {
+            entradas.forEach((e) => {
+              if (!e.isIntersecting) return;
+              e.target.classList.add('visible');
+              observador.unobserve(e.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+        elementos.forEach((el) => observador.observe(el));
+      }
+    </script>
+  </body>
+</html>

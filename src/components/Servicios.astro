@@ -1,0 +1,89 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Precio from './Precio.astro';
+import { negocio } from '../lib/negocio';
+
+// La foto de cada categoría se elige en negocio.json ("foto": "carpeta/archivo.jpg" dentro de src/assets/fotos)
+const archivos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const encuadre: Record<string, string> = {
+  unas: 'object-[50%_60%]',
+  'cejas-pestanas': 'object-[82%_50%]',
+  maquillaje: 'object-[50%_35%]',
+};
+const fotos = Object.fromEntries(
+  await Promise.all(
+    negocio.servicios.map(async (cat) => {
+      const mod = 'foto' in cat && cat.foto ? archivos[`../assets/fotos/${cat.foto}`] : undefined;
+      if (!mod) return [cat.id, null];
+      const grande = await getImage({ src: mod.default, width: Math.min(1600, mod.default.width), format: 'webp', quality: 82 });
+      return [cat.id, { src: mod.default, grande: grande.src, alt: `Trabajo de ${cat.categoria.toLowerCase()} de Nelly's Makeup & Nails` }];
+    }),
+  ),
+) as Record<string, { src: ImageMetadata; grande: string; alt: string } | null>;
+---
+<section id="servicios" class="bg-marfil py-16 md:py-28" aria-labelledby="titulo-servicios">
+  <div class="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
+    <div class="grid gap-5 md:grid-cols-[1fr_1fr] md:items-end md:gap-12" data-revela>
+      <h2 id="titulo-servicios" class="display text-[clamp(2.5rem,10vw,5rem)]">Servicios</h2>
+      <p class="max-w-[42ch] text-tinta md:justify-self-end md:pb-2">
+        Los precios marcados con “desde” varían según el largo, el diseño y los extras que elijas.
+        Toca <strong class="font-medium text-carbon">Cotizar</strong> y te respondemos por WhatsApp.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-14 md:mt-20 lg:grid-cols-3 lg:gap-10" data-revela-grupo>
+      {negocio.servicios.map((cat) => {
+        const foto = fotos[cat.id];
+        return (
+          <article class="flex flex-col" aria-labelledby={`cat-${cat.id}`} data-revela>
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-end lg:flex-col lg:items-stretch lg:gap-7">
+              {foto && (
+                <button
+                  type="button"
+                  class="marco group block aspect-[4/3] w-full shrink-0 cursor-zoom-in bg-hueso sm:aspect-[3/4] sm:w-44 lg:w-full"
+                  data-visor-src={foto.grande}
+                  data-visor-alt={foto.alt}
+                  data-visor-titulo={cat.categoria}
+                  aria-label={`Ver en grande: ${foto.alt}`}
+                >
+                  <Image
+                    src={foto.src}
+                    alt={foto.alt}
+                    widths={[400, 640, 900]}
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 176px, 100vw"
+                    class:list={['size-full object-cover transition-transform duration-700 ease-[var(--ease-salida)] group-hover:scale-[1.04]', encuadre[cat.id]]}
+                  />
+                </button>
+              )}
+              <div class="pb-1 lg:pb-0">
+                <h3 id={`cat-${cat.id}`} class="display text-[2rem] md:text-[2.4rem]">{cat.categoria}</h3>
+                <p class="mt-2 text-[0.98rem] leading-snug text-tinta">{cat.descripcion}</p>
+              </div>
+            </div>
+
+            <ul class="mt-6 border-t border-carbon/15" role="list">
+              {cat.items.map((item) => (
+                <li class="grid grid-cols-1 items-center gap-x-5 gap-y-2.5 border-b border-carbon/15 py-4 sm:grid-cols-[1fr_auto] lg:grid-cols-1">
+                  <div class="min-w-0">
+                    <div class="flex items-baseline gap-2">
+                      <span class="shrink-0 whitespace-nowrap text-[1.05rem] font-medium leading-tight">{item.nombre}</span>
+                      <span class="guia" aria-hidden="true"></span>
+                      <span class="whitespace-nowrap text-[0.95rem] tabular-nums text-carbon">
+                        <Precio precio={item.precio} desde={item.desde} />
+                      </span>
+                    </div>
+                    {'nota' in item && item.nota && <p class="mt-1 text-[0.88rem] leading-snug text-tinta">{item.nota}</p>}
+                  </div>
+                  <BotonWhatsApp mensaje={item.mensaje} variante="linea" class="justify-self-end" etiqueta={`Cotizar ${item.nombre.toLowerCase()} por WhatsApp`}>
+                    Cotizar
+                  </BotonWhatsApp>
+                </li>
+              ))}
+            </ul>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

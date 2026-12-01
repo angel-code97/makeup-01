@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import foto from '../assets/img/labial.jpg';
+import { negocio } from '../lib/negocio';
+
+// Foto a sangre: arriba en celular; mitad derecha, de orilla a orilla, en escritorio.
+const { nombre, subnombre, titular, frase, ciudad } = negocio.negocio;
+const enlaces = [
+  { href: '#servicios', texto: 'Servicios' },
+  { href: '#eventos', texto: 'Eventos' },
+  { href: '#trabajos', texto: 'Trabajos' },
+  { href: '#visitanos', texto: 'Visítanos' },
+];
+const especialidades = ['Uñas', 'Cejas', 'Pestañas', 'Maquillaje', 'Peinado'];
+---
+<header class="sobre-carbon relative isolate overflow-hidden bg-carbon text-marfil">
+  <div class="revela-foto relative h-[min(56svh,34rem)] min-h-[22rem] w-full md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[60%] lg:w-[62%]">
+    <Image
+      src={foto}
+      alt="Maquillista aplicando labial con pincel a una clienta con pestañas largas"
+      widths={[480, 800, 1200, 1600]}
+      sizes="(min-width: 768px) 62vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="foto-portada size-full object-cover object-[32%_40%] md:object-[28%_45%]"
+    />
+    <div class="pointer-events-none absolute inset-0 bg-vino/30 mix-blend-soft-light" aria-hidden="true"></div>
+    <div class="grano pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon from-[6%] via-carbon/35 via-45% to-carbon/40 md:bg-gradient-to-r md:from-carbon md:from-0% md:via-carbon/30 md:via-30% md:to-transparent" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 hidden h-40 bg-gradient-to-b from-carbon/80 to-transparent md:block" aria-hidden="true"></div>
+  </div>
+
+  <div class="absolute inset-x-0 top-0 z-20 md:relative">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 pt-5 sm:px-8 md:pt-8 lg:px-12">
+      <a href="#" class="flex flex-col leading-none no-underline" aria-label={`${nombre} ${subnombre}, inicio`}>
+        <span class="display text-[1.9rem] tracking-[-0.01em] md:text-[2.3rem]">{nombre}</span>
+        <span class="rotulo mt-1.5 text-[0.62rem] tracking-[0.34em] text-marfil/75">{subnombre}</span>
+      </a>
+      <nav aria-label="Secciones" class="hidden md:block">
+        <ul class="flex gap-8">
+          {enlaces.map((e) => (
+            <li><a href={e.href} class="rotulo text-[0.72rem] text-marfil/85 no-underline transition-colors hover:text-nude">{e.texto}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <a href="#servicios" class="rotulo flex min-h-11 items-center rounded-full border border-marfil/40 bg-carbon/30 px-4 text-[0.66rem] text-marfil no-underline md:hidden">
+        Ver servicios
+      </a>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 md:flex md:min-h-[min(100svh,54rem)] md:items-center lg:px-12">
+    <div class="revela-texto -mt-24 pb-12 md:mt-0 md:max-w-[36rem] md:py-28 lg:max-w-[40rem]">
+      <h1 class="display text-[clamp(2.8rem,12.5vw,3.6rem)] leading-[0.98] md:text-[clamp(3.8rem,6.6vw,6rem)] md:leading-[0.95]">
+        {titular}
+      </h1>
+      <p class="mt-5 max-w-[32ch] text-[1.08rem] leading-snug text-tinta-clara md:mt-7 md:max-w-[34ch] md:text-xl">
+        {frase}
+      </p>
+      <ul class="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-marfil/85 md:mt-6" role="list" aria-label="Especialidades">
+        {especialidades.map((e, i) => (
+          <li class="rotulo flex items-center gap-3 text-[0.68rem]">
+            {i > 0 && <span class="size-1 rounded-full bg-marfil/40" aria-hidden="true"></span>}
+            {e}
+          </li>
+        ))}
+      </ul>
+      <div class="mt-7 md:mt-10">
+        <BotonWhatsApp mensaje={negocio.whatsapp.mensajeCita} tamano="grande" class="w-full sm:w-auto">
+          Agenda tu cita por WhatsApp
+        </BotonWhatsApp>
+      </div>
+      <p class="rotulo mt-5 hidden text-[0.66rem] text-tinta-clara md:block">{ciudad}</p>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* Filtro de película: menos saturación, tono cálido, contraste y grano fino */
+  .foto-portada {
+    filter: saturate(0.6) sepia(0.32) contrast(1.14) brightness(0.9);
+  }
+  .grano {
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+</style>

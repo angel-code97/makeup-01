@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import unas from '../assets/img/hero.jpg';
+import Icono from './Icono.astro';
+import { negocio, esPendiente } from '../lib/negocio';
+
+const { nombre, subnombre } = negocio.negocio;
+const { facebook, instagram } = negocio.redes;
+const anio = new Date().getFullYear();
+---
+<footer class="sobre-carbon bg-carbon text-marfil">
+  <div class="relative isolate overflow-hidden bg-vino">
+    <Image
+      src={unas}
+      alt=""
+      widths={[640, 1200, 1600]}
+      quality={60}
+      sizes="100vw"
+      loading="lazy"
+      class="foto-cierre absolute inset-0 -z-20 size-full object-cover object-[40%_45%] md:-scale-x-100 md:object-[25%_50%]"
+    />
+    <div class="absolute inset-0 -z-10 bg-vino mix-blend-multiply" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-vino via-vino/70 to-vino/10 md:bg-gradient-to-r md:from-vino md:via-vino/75 md:to-transparent" aria-hidden="true"></div>
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-8 md:py-32 lg:px-12">
+      <p data-revela class="display max-w-[12ch] text-[clamp(2.6rem,11vw,5.4rem)] leading-[1]">Tu próxima cita empieza con un mensaje</p>
+      <div data-revela style="--retraso: 120ms" class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <BotonWhatsApp mensaje={negocio.whatsapp.mensajeCita} tamano="grande">Agenda tu cita por WhatsApp</BotonWhatsApp>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-7xl flex-col gap-8 border-t border-marfil/10 px-4 pt-10 pb-10 sm:px-8 md:flex-row md:items-end md:justify-between md:pb-12 lg:px-12">
+    <div>
+      <p class="display text-[2rem] leading-none">{nombre}</p>
+      <p class="rotulo mt-2 text-[0.62rem] tracking-[0.34em] text-tinta-clara">{subnombre}</p>
+      <p class="mt-5 text-sm text-tinta-clara">{negocio.negocio.duena} · {negocio.negocio.ciudad}</p>
+    </div>
+
+    <ul class="flex flex-wrap items-center gap-3" role="list">
+      <li>
+        {esPendiente(facebook) ? (
+          <span class="boton boton-linea-clara cursor-default" title="Falta el enlace de Facebook en negocio.json">
+            <Icono nombre="facebook" class="size-[1.1em]" />
+            <span>Facebook <span class="dato-pendiente">{facebook}</span></span>
+          </span>
+        ) : (
+          <a href={facebook} target="_blank" rel="noopener" class="boton boton-linea-clara">
+            <Icono nombre="facebook" class="size-[1.1em]" />
+            <span>Facebook</span>
+          </a>
+        )}
+      </li>
+      <li>
+        <a href={instagram} target="_blank" rel="noopener" class="boton boton-linea-clara">
+          <Icono nombre="instagram" class="size-[1.1em]" />
+          <span>Instagram</span>
+        </a>
+      </li>
+      <li>
+        <BotonWhatsApp mensaje={negocio.whatsapp.mensajeGeneral} variante="linea-clara">WhatsApp</BotonWhatsApp>
+      </li>
+    </ul>
+  </div>
+
+  <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 pb-28 text-[0.82rem] text-tinta-clara sm:flex-row sm:justify-between sm:px-8 md:pb-10 lg:px-12">
+    <p>© {anio} {nombre} {subnombre}</p>
+    <p>Hecho por <a href="https://kodexstudio.com.mx/" target="_blank" rel="noopener" class="text-marfil underline hover:text-nude">Kódex Studio</a></p>
+  </div>
+</footer>
+
+<style>
+  .foto-cierre {
+    filter: grayscale(1) contrast(1.15) brightness(1.05);
+  }
+</style>

@@ -1,0 +1,246 @@
+@import '@fontsource-variable/noto-serif-display/wght.css';
+@import '@fontsource-variable/noto-serif-display/wght-italic.css';
+@import '@fontsource-variable/jost';
+@import 'tailwindcss';
+
+@theme {
+  /* Paleta Rouge Noir: negro cálido, crema y nude, con vino de esmalte para las acciones */
+  --color-carbon: #15110f;       /* negro cálido: bandas oscuras y texto */
+  --color-carbon-alto: #241d1a;
+  --color-marfil: #faf6f1;       /* crema: fondo claro principal */
+  --color-marfil-claro: #fdfaf6; /* papel de las tarjetas de invitación */
+  --color-hueso: #e8d9cc;        /* nude rosado: banda de la galería */
+  --color-tinta: #6b5b52;        /* taupe: texto secundario sobre claro (6.0:1) */
+  --color-tinta-clara: #c2b4aa;  /* texto secundario sobre negro (9:1) */
+  --color-vino: #6b1e2e;         /* rouge noir: acción sobre claro, texto crema (11:1) */
+  --color-vino-hondo: #561724;   /* hover del vino */
+  --color-nude: #d8b9a6;         /* acción sobre oscuro, texto negro (10:1) */
+  --color-nude-claro: #e6cdbd;   /* hover del nude */
+
+  --font-display: 'Noto Serif Display Variable', 'Noto Serif Display', Didot, Georgia, serif;
+  --font-sans: 'Jost Variable', 'Jost', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-marfil);
+    color: var(--color-carbon);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-nude);
+    color: var(--color-carbon);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-vino);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  html {
+    scrollbar-color: var(--color-tinta) var(--color-marfil);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  /* Rótulo serif de alto contraste; peso 500 para que los trazos finos se lean en celular */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+
+  /* Marco de foto: rectángulo de esquinas suaves */
+  .marco {
+    border-radius: 1rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      background-color 0.25s var(--ease-salida),
+      color 0.25s var(--ease-salida),
+      box-shadow 0.35s var(--ease-salida),
+      transform 0.35s var(--ease-salida);
+  }
+  .boton:active { transform: scale(0.98); }
+  .boton-grande {
+    min-height: 3.5rem;
+    font-size: 1.08rem;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    white-space: nowrap;
+    padding-inline: 1.75rem;
+  }
+  /* Acción principal: vino sobre fondos claros, nude sobre fondos oscuros */
+  .boton-principal {
+    background: var(--color-vino);
+    color: var(--color-marfil);
+    box-shadow: 0 8px 20px -10px rgb(107 30 46 / 0.7);
+  }
+  .boton-principal:hover {
+    background: var(--color-vino-hondo);
+    box-shadow: 0 12px 26px -12px rgb(107 30 46 / 0.85);
+  }
+  .sobre-carbon .boton-principal {
+    background: var(--color-nude);
+    color: var(--color-carbon);
+    box-shadow: 0 8px 22px -12px rgb(0 0 0 / 0.6);
+  }
+  .sobre-carbon .boton-principal:hover {
+    background: var(--color-nude-claro);
+  }
+  .sobre-carbon .sobre-claro .boton-principal {
+    background: var(--color-vino);
+    color: var(--color-marfil);
+    box-shadow: 0 8px 20px -10px rgb(107 30 46 / 0.7);
+  }
+  .sobre-carbon .sobre-claro .boton-principal:hover {
+    background: var(--color-vino-hondo);
+  }
+  .sobre-carbon :focus-visible { outline-color: var(--color-nude); }
+  .sobre-carbon .sobre-claro :focus-visible { outline-color: var(--color-vino); }
+  .boton-linea {
+    border: 1px solid rgb(21 17 15 / 0.75);
+    color: var(--color-carbon);
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.8rem;
+  }
+  .boton-linea:hover {
+    background: var(--color-carbon);
+    color: var(--color-marfil);
+  }
+  .boton-linea-clara {
+    border: 1px solid rgb(250 246 241 / 0.6);
+    color: var(--color-marfil);
+  }
+  .boton-linea-clara:hover {
+    background: var(--color-marfil);
+    color: var(--color-carbon);
+  }
+
+  /* Dato pendiente de llenar en negocio.json: visible a propósito */
+  .dato-pendiente {
+    display: inline-block;
+    padding: 0 0.35em;
+    border: 1px dashed currentColor;
+    border-radius: 0.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.82em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    font-style: normal;
+    line-height: 1.5;
+    text-transform: none;
+    white-space: normal;
+    color: var(--color-vino);
+  }
+  .sobre-carbon .dato-pendiente { color: var(--color-nude); }
+  .sobre-carbon .sobre-claro .dato-pendiente { color: var(--color-vino); }
+
+  /* Renglón de carta: nombre … precio */
+  .guia {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted rgb(21 17 15 / 0.35);
+    transform: translateY(-0.3em);
+  }
+
+  .rotulo {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+}
+
+/* Entrada única del hero: la foto se revela de abajo hacia arriba */
+@media (prefers-reduced-motion: no-preference) {
+  .revela-foto {
+    animation: revela-foto 1.3s var(--ease-salida) 0.1s both;
+  }
+  .revela-foto img {
+    animation: acerca 1.8s var(--ease-salida) 0.1s both;
+  }
+  .revela-texto {
+    animation: sube 1s var(--ease-salida) 0.45s both;
+  }
+  @keyframes revela-foto {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes acerca {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes sube {
+    from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+}
+
+/* Aparición al bajar: sutil, escalonada por grupo y solo si hay JS y movimiento permitido */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-revela] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.8s var(--ease-salida),
+      transform 1s var(--ease-salida);
+    transition-delay: var(--retraso, 0ms);
+  }
+  .js [data-revela='foto'] {
+    transform: translateY(10px) scale(0.97);
+    filter: blur(6px);
+    transition:
+      opacity 0.9s var(--ease-salida),
+      transform 1.1s var(--ease-salida),
+      filter 0.9s var(--ease-salida);
+    transition-delay: var(--retraso, 0ms);
+  }
+  .js [data-revela].visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

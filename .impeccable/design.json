@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Nelly's Makeup & Nails",
+  "extensions": {
+    "colorMeta": {
+      "vino": {
+        "role": "primary",
+        "displayName": "Vino (Rouge Noir)",
+        "canonical": "#6b1e2e",
+        "tonalRamp": [
+          "#150609",
+          "#2b0c12",
+          "#40121c",
+          "#561825",
+          "#6b1e2e",
+          "#97626d",
+          "#c4a5ab",
+          "#e9dde0"
+        ]
+      },
+      "vino-hondo": {
+        "role": "primary",
+        "displayName": "Vino Hondo",
+        "canonical": "#561724",
+        "tonalRamp": [
+          "#110507",
+          "#22090e",
+          "#340e16",
+          "#45121d",
+          "#561724",
+          "#895d66",
+          "#bba2a7",
+          "#e6dcde"
+        ]
+      },
+      "nude": {
+        "role": "primary",
+        "displayName": "Nude",
+        "canonical": "#d8b9a6",
+        "tonalRamp": [
+          "#2b2521",
+          "#564a42",
+          "#826f64",
+          "#ad9485",
+          "#d8b9a6",
+          "#e4cec1",
+          "#efe3db",
+          "#f9f4f2"
+        ]
+      },
+      "nude-claro": {
+        "role": "primary",
+        "displayName": "Nude Claro",
+        "canonical": "#e6cdbd",
+        "tonalRamp": [
+          "#2e2926",
+          "#5c524c",
+          "#8a7b71",
+          "#b8a497",
+          "#e6cdbd",
+          "#eedcd1",
+          "#f5ebe5",
+          "#fbf8f5"
+        ]
+      },
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbón",
+        "canonical": "#15110f",
+        "tonalRamp": [
+          "#040303",
+          "#080706",
+          "#0d0a09",
+          "#110e0c",
+          "#15110f",
+          "#5b5857",
+          "#a1a09f",
+          "#dcdbdb"
+        ]
+      },
+      "carbon-alto": {
+        "role": "neutral",
+        "displayName": "Carbón Alto",
+        "canonical": "#241d1a",
+        "tonalRamp": [
+          "#070605",
+          "#0e0c0a",
+          "#161110",
+          "#1d1715",
+          "#241d1a",
+          "#66615f",
+          "#a7a5a3",
+          "#dedddd"
+        ]
+      },
+      "marfil": {
+        "role": "neutral",
+        "displayName": "Marfil (crema)",
+        "canonical": "#faf6f1",
+        "tonalRamp": [
+          "#323130",
+          "#646260",
+          "#969491",
+          "#c8c5c1",
+          "#faf6f1",
+          "#fcf9f5",
+          "#fdfbf9",
+          "#fefefd"
+        ]
+      },
+      "marfil-claro": {
+        "role": "neutral",
+        "displayName": "Marfil Claro",
+        "canonical": "#fdfaf6",
+        "tonalRamp": [
+          "#333231",
+          "#656462",
+          "#989694",
+          "#cac8c5",
+          "#fdfaf6",
+          "#fefcf9",
+          "#fefdfb",
+          "#fffefe"
+        ]
+      },
+      "hueso": {
+        "role": "neutral",
+        "displayName": "Hueso (nude rosado)",
+        "canonical": "#e8d9cc",
+        "tonalRamp": [
+          "#2e2b29",
+          "#5d5752",
+          "#8b827a",
+          "#baaea3",
+          "#e8d9cc",
+          "#efe4db",
+          "#f6f0eb",
+          "#fcf9f7"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta (taupe)",
+        "canonical": "#6b5b52",
+        "tonalRamp": [
+          "#151210",
+          "#2b2421",
+          "#403731",
+          "#564942",
+          "#6b5b52",
+          "#978c86",
+          "#c4bdba",
+          "#e9e6e5"
+        ]
+      },
+      "tinta-clara": {
+        "role": "neutral",
+        "displayName": "Tinta Clara",
+        "canonical": "#c2b4aa",
+        "tonalRamp": [
+          "#272422",
+          "#4e4844",
+          "#746c66",
+          "#9b9088",
+          "#c2b4aa",
+          "#d4cac4",
+          "#e7e1dd",
+          "#f6f4f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular de la portada y frase del cierre. Noto Serif Display 500; en celular clamp(2.8rem, 12.5vw, 3.6rem) con 0.98, en escritorio clamp(3.8rem, 6.6vw, 6rem) con 0.95."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección; la palabra clave puede ir en cursiva, en tinta-clara sobre carbón, nunca en el color de acción."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Categorías de la carta (2rem a 2.4rem). Los nombres de paquete usan la cursiva a clamp(3rem, 13vw, 4.2rem), con tope de 3.3rem desde lg."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Párrafos en Jost, medidas de 30 a 44ch."
+      },
+      "item": {
+        "displayName": "Item",
+        "purpose": "Nombre de servicio en cada renglón de la carta (1.05rem); el precio va a 0.95rem en tinta."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Navegación, subnombre de la marca, pies de foto y línea bajo el nombre de paquete; mayúsculas, 0.18em a 0.34em."
+      },
+      "button": {
+        "displayName": "Botón",
+        "purpose": "Etiquetas de botón en mayúsculas espaciadas; la variante grande va en tipo oración, 1.08rem y sin cortar de línea."
+      }
+    },
+    "shadows": [
+      {
+        "name": "brillo-vino",
+        "value": "0 8px 20px -10px rgb(107 30 46 / 0.7)",
+        "purpose": "Bajo el botón principal vino en reposo."
+      },
+      {
+        "name": "brillo-vino-hover",
+        "value": "0 12px 26px -12px rgb(107 30 46 / 0.85)",
+        "purpose": "Botón principal vino al pasar el cursor."
+      },
+      {
+        "name": "sombra-sobre-oscuro",
+        "value": "0 8px 22px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "Botón principal nude dentro de .sobre-carbon."
+      },
+      {
+        "name": "pastilla-filtro",
+        "value": "0 4px 14px -6px rgb(107 30 46 / 0.6)",
+        "purpose": "Pastilla vino deslizante de los filtros de galería."
+      },
+      {
+        "name": "flotante",
+        "value": "0 10px 24px -8px rgb(21 17 15 / 0.55), 0 0 0 4px rgb(250 246 241 / 0.9)",
+        "purpose": "Botón flotante de WhatsApp, con anillo crema."
+      },
+      {
+        "name": "foto-visor",
+        "value": "0 30px 60px -30px rgb(0 0 0 / 0.8)",
+        "purpose": "Foto abierta en el visor."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-salida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva única de todo el sitio: estados de botón, pastilla de filtros, entrada de la portada."
+      },
+      {
+        "name": "estado-boton",
+        "value": "0.25s color / 0.35s sombra y transformación",
+        "purpose": "Hover y active de botones; active escala a 0.98."
+      },
+      {
+        "name": "pastilla-desliza",
+        "value": "0.5s",
+        "purpose": "Desplazamiento y ancho de la pastilla de filtros."
+      },
+      {
+        "name": "pieza-sale",
+        "value": "0.35s opacidad y desenfoque 3px, escala 0.96",
+        "purpose": "Fotos de galería al cambiar de filtro."
+      },
+      {
+        "name": "revela-foto",
+        "value": "1.3s clip-path inset(0 0 100% 0) a inset(0 0 0 0), sin redondeo; foto de scale 1.12 a 1 en 1.8s",
+        "purpose": "Entrada única de la foto a sangre de la portada."
+      },
+      {
+        "name": "revela-texto",
+        "value": "1s con 0.45s de retraso, sube 14px y quita blur 4px",
+        "purpose": "Entrada del titular de la portada."
+      },
+      {
+        "name": "acerca-miniatura",
+        "value": "0.7s transform scale(1.04)",
+        "purpose": "Fotos de carta y galería al pasar el cursor."
+      },
+      {
+        "name": "visor-entra",
+        "value": "0.35s opacidad de 0 a 1",
+        "purpose": "Apertura del visor; foto que cambia: 0.25s opacidad y escala 0.98."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón Principal",
+      "kind": "button",
+      "refersTo": "boton-principal",
+      "description": "Acción principal: abre WhatsApp con mensaje prellenado. Vino con texto crema sobre claro; nude con texto carbón dentro de .sobre-carbon.",
+      "html": "<a class=\"ds-boton-principal\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z\"/></svg><span>Cotizar mi evento</span></a>",
+      "css": ".ds-boton-principal { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3rem; padding: 0.75rem 1.5rem; border-radius: 999px; background: #6b1e2e; color: #faf6f1; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-shadow: 0 8px 20px -10px rgb(107 30 46 / 0.7); transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s cubic-bezier(0.16,1,0.3,1), transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-boton-principal:hover { background: #561724; box-shadow: 0 12px 26px -12px rgb(107 30 46 / 0.85); } .ds-boton-principal:active { transform: scale(0.98); } .ds-boton-principal:focus-visible { outline: 2px solid #6b1e2e; outline-offset: 3px; } .ds-sobre-carbon .ds-boton-principal { background: #d8b9a6; color: #15110f; box-shadow: 0 8px 22px -12px rgb(0 0 0 / 0.6); } .ds-sobre-carbon .ds-boton-principal:hover { background: #e6cdbd; } .ds-sobre-carbon .ds-boton-principal:focus-visible { outline-color: #d8b9a6; }"
+    },
+    {
+      "name": "Botón Grande",
+      "kind": "button",
+      "refersTo": "boton-grande",
+      "description": "CTA de la portada y del cierre (ambos sobre oscuro, en nude); a todo el ancho en celular.",
+      "html": "<div style=\"background:#15110f;padding:24px\"><a class=\"ds-boton-grande\" href=\"#\">Agenda tu cita por WhatsApp</a></div>",
+      "css": ".ds-boton-grande { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0.75rem 1.75rem; border-radius: 999px; background: #d8b9a6; color: #15110f; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-weight: 500; font-size: 1.08rem; letter-spacing: 0.01em; white-space: nowrap; text-decoration: none; box-shadow: 0 8px 22px -12px rgb(0 0 0 / 0.6); transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s cubic-bezier(0.16,1,0.3,1), transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-boton-grande:hover { background: #561724; box-shadow: 0 12px 26px -12px rgb(107 30 46 / 0.85); } .ds-boton-grande:active { transform: scale(0.98); } .ds-boton-grande:focus-visible { outline: 2px solid #d8b9a6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón Línea",
+      "kind": "button",
+      "refersTo": "boton-linea",
+      "description": "\"Cotizar\" en cada renglón de la carta, sobre marfil.",
+      "html": "<a class=\"ds-boton-linea\" href=\"#\">Cotizar</a>",
+      "css": ".ds-boton-linea { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid rgb(21 17 15 / 0.75); color: #15110f; background: transparent; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), color 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-boton-linea:hover { background: #15110f; color: #faf6f1; } .ds-boton-linea:focus-visible { outline: 2px solid #6b1e2e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Filtros de galería",
+      "kind": "chip",
+      "refersTo": "filtro-pastilla",
+      "description": "Riel en pastilla con la opción activa marcada por una pastilla vino deslizante y texto crema.",
+      "html": "<div class=\"ds-filtros\"><button class=\"ds-filtro ds-activo\" aria-pressed=\"true\">Todo</button><button class=\"ds-filtro\" aria-pressed=\"false\">Uñas</button><button class=\"ds-filtro\" aria-pressed=\"false\">Maquillaje</button></div>",
+      "css": ".ds-filtros { display: inline-flex; padding: 4px; border-radius: 999px; border: 1px solid rgb(21 17 15 / 0.2); background: rgb(253 250 246 / 0.6); } .ds-filtro { min-height: 2.75rem; padding: 0 0.75rem; white-space: nowrap; border: 0; border-radius: 999px; background: transparent; color: rgb(21 17 15 / 0.75); font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-weight: 500; font-size: 0.88rem; cursor: pointer; transition: background-color 0.5s cubic-bezier(0.16,1,0.3,1), color 0.25s; } .ds-filtro:hover { color: #15110f; } .ds-filtro.ds-activo { background: #6b1e2e; color: #faf6f1; box-shadow: 0 4px 14px -6px rgb(107 30 46 / 0.6); } .ds-filtro:focus-visible { outline: 2px solid #6b1e2e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Invitación de evento",
+      "kind": "card",
+      "refersTo": "invitacion",
+      "description": "Tarjeta de paquete (Novia, XV, Graduación) sobre banda carbón; el momento memorable, sin sombra.",
+      "html": "<div class=\"ds-escena\"><div class=\"ds-invitacion\"><div class=\"ds-invitacion-filete\"><h3 class=\"ds-invitacion-nombre\">Novia</h3><p class=\"ds-invitacion-linea\">Para el día de tu boda</p><svg class=\"ds-rombo\" viewBox=\"0 0 96 12\" aria-hidden=\"true\"><path d=\"M0 6h40M56 6h40\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M48 1l5 5-5 5-5-5z\" fill=\"currentColor\"/></svg><p class=\"ds-invitacion-incluye\">Incluye</p><p class=\"ds-invitacion-texto\">Maquillaje, peinado y uñas</p></div></div></div>",
+      "css": ".ds-escena { background: #15110f; padding: 32px; } .ds-invitacion { background: #fdfaf6; color: #15110f; padding: 10px; max-width: 320px; border-radius: 2px; } .ds-invitacion-filete { border: 1px solid rgb(21 17 15 / 0.2); padding: 40px 24px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; } .ds-invitacion-nombre { margin: 0; font-family: 'Noto Serif Display Variable', 'Noto Serif Display', Didot, Georgia, serif; font-weight: 500; font-style: italic; font-size: 3.3rem; line-height: 1; } .ds-invitacion-linea { margin: 16px 0 0; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #6b5b52; } .ds-rombo { width: 96px; height: 12px; margin: 28px 0; color: rgb(21 17 15 / 0.4); } .ds-invitacion-incluye { margin: 0; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-weight: 500; font-size: 0.95rem; } .ds-invitacion-texto { margin: 12px 0 0; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; color: #6b5b52; }"
+    },
+    {
+      "name": "Renglón de carta",
+      "kind": "custom",
+      "refersTo": "renglon-carta",
+      "description": "Servicio en una línea (nombre sin cortar, guía punteada, precio \"desde $\" tabular) y botón Cotizar debajo a la derecha en columnas angostas, o en segunda columna de sm a lg.",
+      "html": "<ul class=\"ds-carta\"><li class=\"ds-renglon\"><div class=\"ds-renglon-linea\"><span class=\"ds-renglon-nombre\">Uñas acrílicas</span><span class=\"ds-guia\"></span><span class=\"ds-precio\">desde $<span class=\"ds-pendiente\">[PRECIO]</span></span></div><a class=\"ds-cotizar\" href=\"#\">Cotizar</a></li><li class=\"ds-renglon\"><div class=\"ds-renglon-linea\"><span class=\"ds-renglon-nombre\">Soft gel</span><span class=\"ds-guia\"></span><span class=\"ds-precio\">desde $350</span></div><a class=\"ds-cotizar\" href=\"#\">Cotizar</a></li></ul>",
+      "css": ".ds-carta { list-style: none; margin: 0; padding: 0; max-width: 520px; border-top: 1px solid rgb(21 17 15 / 0.15); background: #faf6f1; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; color: #15110f; } .ds-renglon { display: grid; grid-template-columns: 1fr; align-items: center; column-gap: 20px; row-gap: 10px; padding: 16px 0; border-bottom: 1px solid rgb(21 17 15 / 0.15); } @media (min-width: 640px) { .ds-renglon { grid-template-columns: 1fr auto; } } @media (min-width: 1024px) { .ds-renglon { grid-template-columns: 1fr; } } .ds-renglon-linea { display: flex; min-width: 0; align-items: baseline; gap: 8px; } .ds-renglon-nombre { flex-shrink: 0; white-space: nowrap; font-weight: 500; font-size: 1.05rem; line-height: 1.25; } .ds-guia { flex: 1; min-width: 1.5rem; border-bottom: 1px dotted rgb(21 17 15 / 0.35); transform: translateY(-0.3em); } .ds-precio { white-space: nowrap; font-size: 0.95rem; font-variant-numeric: tabular-nums; color: #6b5b52; } .ds-pendiente { display: inline-block; padding: 0 0.35em; border: 1px dashed currentColor; border-radius: 0.25rem; font-size: 0.82em; font-weight: 500; color: #6b1e2e; } .ds-cotizar { justify-self: end; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid rgb(21 17 15 / 0.75); color: #15110f; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), color 0.25s; } .ds-cotizar:hover { background: #15110f; color: #faf6f1; } .ds-cotizar:focus-visible { outline: 2px solid #6b1e2e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Marco de foto",
+      "kind": "custom",
+      "refersTo": "rounded.marco",
+      "description": "Rectángulo de esquinas suaves (1rem) para toda fotografía salvo las de portada y cierre (a sangre), espacio vacío de galería y mapa.",
+      "html": "<figure class=\"ds-figura\"><div class=\"ds-marco\"></div><figcaption class=\"ds-rotulo\">Uñas</figcaption></figure>",
+      "css": ".ds-figura { margin: 0; width: 200px; } .ds-marco { aspect-ratio: 4 / 5; border-radius: 1rem; overflow: hidden; background: radial-gradient(circle at 50% 30%, #d8b9a6, transparent 70%), #e8d9cc; } .ds-rotulo { margin-top: 10px; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #6b5b52; }"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "navegacion",
+      "description": "Marca en serif display y rótulos de sección sobre carbón.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-marca\" href=\"#\"><span class=\"ds-marca-nombre\">Nelly's</span><span class=\"ds-marca-sub\">Makeup &amp; Nails</span></a><ul class=\"ds-nav-lista\"><li><a href=\"#\">Servicios</a></li><li><a href=\"#\">Eventos</a></li><li><a href=\"#\">Trabajos</a></li><li><a href=\"#\">Visítanos</a></li></ul></nav>",
+      "css": ".ds-nav { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 24px; background: #15110f; color: #faf6f1; } .ds-marca { display: flex; flex-direction: column; line-height: 1; color: inherit; text-decoration: none; } .ds-marca-nombre { font-family: 'Noto Serif Display Variable', 'Noto Serif Display', Didot, Georgia, serif; font-weight: 500; font-size: 2.3rem; } .ds-marca-sub { margin-top: 6px; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: #c2b4aa; } .ds-nav-lista { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; } .ds-nav-lista a { font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(250 246 241 / 0.8); text-decoration: none; transition: color 0.25s; } .ds-nav-lista a:hover { color: #d8b9a6; } .ds-nav-lista a:focus-visible { outline: 2px solid #d8b9a6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Miniatura de galería",
+      "kind": "custom",
+      "refersTo": "miniatura",
+      "description": "Foto de trabajo en marco de 1rem; botón que abre el visor, con insignia de ampliar.",
+      "html": "<figure class=\"ds-mini-fig\"><button class=\"ds-miniatura\" type=\"button\" aria-label=\"Ver en grande: uñas\"><span class=\"ds-mini-foto\"></span><span class=\"ds-lupa\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\"><path d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></button><figcaption class=\"ds-mini-pie\">Uñas</figcaption></figure>",
+      "css": ".ds-mini-fig { margin: 0; width: 200px; } .ds-miniatura { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 1rem; overflow: hidden; background: #faf6f1; cursor: zoom-in; } .ds-mini-foto { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, #d8b9a6, transparent 70%), #e8d9cc; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); } .ds-miniatura:hover .ds-mini-foto { transform: scale(1.04); } .ds-lupa { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: rgb(21 17 15 / 0.55); color: #faf6f1; } .ds-miniatura:focus-visible { outline: 2px solid #6b1e2e; outline-offset: 3px; } .ds-mini-pie { margin-top: 10px; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #6b5b52; }"
+    },
+    {
+      "name": "Visor",
+      "kind": "custom",
+      "refersTo": "visor",
+      "description": "Lightbox en <dialog> nativo: fondo carbón al 96%, foto con radio 0.75rem, pie con rótulo y contador, botones redondos de 48 px.",
+      "html": "<div class=\"ds-visor\"><figure class=\"ds-visor-fig\"><div class=\"ds-visor-foto\"></div><figcaption class=\"ds-visor-pie\"><span class=\"ds-visor-titulo\">Uñas</span><span class=\"ds-visor-cuenta\">3 / 11</span></figcaption></figure><button class=\"ds-visor-boton ds-visor-cerrar\" type=\"button\" aria-label=\"Cerrar foto\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button><button class=\"ds-visor-boton ds-visor-ant\" type=\"button\" aria-label=\"Foto anterior\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M15 5l-7 7 7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button class=\"ds-visor-boton ds-visor-sig\" type=\"button\" aria-label=\"Foto siguiente\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M9 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>",
+      "css": ".ds-visor { position: relative; display: grid; place-items: center; min-height: 420px; padding: 64px 80px 32px; background: rgb(21 17 15 / 0.96); color: #faf6f1; } .ds-visor-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; } .ds-visor-foto { width: 220px; aspect-ratio: 4 / 5; border-radius: 0.75rem; background: radial-gradient(circle at 50% 35%, #d8b9a6, transparent 70%), #241d1a; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8); } .ds-visor-pie { display: flex; gap: 1rem; align-items: baseline; font-family: 'Jost Variable', 'Jost', system-ui, sans-serif; } .ds-visor-titulo { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(250 246 241 / 0.85); } .ds-visor-cuenta { font-size: 0.875rem; font-variant-numeric: tabular-nums; color: #c2b4aa; } .ds-visor-boton { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border-radius: 999px; border: 1px solid rgb(250 246 241 / 0.35); background: rgb(21 17 15 / 0.55); color: #faf6f1; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), color 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-visor-boton:hover { background: #d8b9a6; color: #15110f; } .ds-visor-boton:focus-visible { outline: 2px solid #d8b9a6; outline-offset: 3px; } .ds-visor-cerrar { top: 16px; right: 16px; } .ds-visor-ant { left: 24px; top: 50%; transform: translateY(-50%); } .ds-visor-sig { right: 24px; top: 50%; transform: translateY(-50%); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Tocador",
+    "overview": "El sitio se comporta como el tocador de un salón profesional: una carta de servicios impresa, con renglones, puntos guía y precios \"desde $\", colocada sobre superficies de crema (marfil), nude rosado (hueso) y negro cálido (carbón) que se alternan en bandas a todo el ancho. La elegancia viene de la tipografía (un Noto Serif Display de alto contraste en peso 500, con trazos finos que aún se leen) y de la contención: casi todo es neutro cálido, y el único color con voz es un vino de esmalte, Rouge Noir, que sobre los fondos oscuros cede su lugar a un nude. Ese par marca exactamente lo que se puede tocar.\n\nLa densidad es de carta, no de tablero: titulares grandes, aire generoso entre secciones y listas de renglones finos separados por líneas de 1 px. La portada abre a sangre: una foto de la maquillista aplicando labial ocupa la parte de arriba en celular y la mitad derecha, de orilla a orilla, en escritorio, y se funde en negro hacia el titular, con un tratamiento de película (menos saturación, tono cálido, velo vino y grano fino). El cierre repite la idea en duotono vino, también a sangre. Fuera de esas dos bandas, toda foto vive en un marco de esquinas suaves (radio de 1rem), el mismo en la carta de servicios, la galería y el mapa. Las fotos de trabajos reales de la carta y la galería se abren en grande en un visor oscuro.\n\nEl sistema rechaza explícitamente la plantilla de belleza de tarjetas iguales con ícono, título y texto, el dorado de lujo genérico y el rosa chillón. El movimiento es escaso y con intención: una sola entrada orquestada en la portada y la pastilla vino que se desliza entre filtros de la galería.",
+    "keyCharacteristics": [
+      "Bandas completas de crema, nude rosado, negro y vino; sin tarjetas flotando sobre fondo y sin sombras de tarjeta.",
+      "Un solo color de acción, vino sobre claro y nude sobre oscuro, reservado para acciones, estado activo, selección, foco y datos pendientes; nada decorativo lleva ese color.",
+      "Noto Serif Display en peso 500 para títulos; Jost para todo lo demás.",
+      "Portada (película con grano) y cierre (duotono vino) con foto a sangre; todas las demás fotos en marco de esquinas suaves (1rem).",
+      "Renglones de carta con línea de 1 px al 15% de carbón y precios en numerales tabulares.",
+      "Todo dato faltante se ve como marcador punteado, nunca se disimula."
+    ],
+    "rules": [
+      {
+        "name": "The Una Sola Gota Rule",
+        "body": "El vino (y su par nude sobre oscuro) es el único color de acción y solo aparece donde hay una acción, un estado activo, la selección o el foco, o un dato pendiente; la única excepción de superficie es la banda del cierre. Si algo es vino o nude y no se puede tocar ni falta llenarlo, está mal: íconos, ornamentos, divisores y palabras enfatizadas van en tinta, tinta clara o carbón.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vino y Nude Rule",
+        "body": "Elige el tono de la acción por el fondo: vino con texto crema sobre claro, nude con texto carbón sobre carbón o vino (`.sobre-carbon`), y de vuelta vino dentro de una superficie clara anidada en lo oscuro (`.sobre-carbon .sobre-claro`, la invitación). El foco y los marcadores pendientes siguen la misma regla. Nunca vino sobre carbón ni nude sobre crema.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bandas Completas Rule",
+        "body": "Claro y oscuro se alternan por secciones completas a todo el ancho; un tono de fondo no se mezcla con otro dentro de la misma banda salvo en la tarjeta de invitación. El orden es fijo: portada carbón, servicios marfil, eventos carbón, galería hueso, visítanos marfil, cierre vino, pie carbón. Hueso es banda solo en la galería y vino solo en el cierre.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Solo Habla en Grande Rule",
+        "body": "Noto Serif Display va únicamente en títulos (h1 a h3, marca y cierre), siempre en 500, recto o en cursiva. Nunca en párrafos, botones ni precios.",
+        "section": "typography"
+      },
+      {
+        "name": "The Precio en Columna Rule",
+        "body": "Todo precio y horario usa numerales tabulares y se escribe \"desde $\" seguido del valor.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sin Sombra de Tarjeta Rule",
+        "body": "Ningún contenedor lleva sombra, tampoco la invitación de evento: se separa del carbón por tono (marfil claro) y por su filete interior. La sombra pertenece solo a los botones principales, la pastilla de filtros, el flotante y la foto abierta en el visor.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** enmarcar toda fotografía en el marco de esquinas suaves (`.marco`, border-radius 1rem), salvo las de portada y cierre, que van a sangre y siempre tratadas (película o duotono vino), nunca en color crudo.",
+      "**Do** usar vino y nude solo para acciones, estado activo, selección, foco y datos pendientes (más la banda del cierre).",
+      "**Do** poner texto crema sobre vino y texto carbón sobre nude, y elegir vino sobre claro y nude sobre oscuro.",
+      "**Do** separar renglones y listas con líneas de 1 px al 15% de carbón en vez de tarjetas.",
+      "**Do** escribir precios como \"desde $\" con numerales tabulares.",
+      "**Do** mantener todo objetivo táctil en 44 px o más y respetar prefers-reduced-motion en toda animación.",
+      "**Do** mostrar cualquier dato faltante como marcador punteado visible."
+    ],
+    "donts": [
+      "**Don't** usar tarjetas iguales con ícono, título y texto para presentar servicios.",
+      "**Don't** introducir dorado, metálicos, rosa brillante u otro acento además de vino y nude, ni usarlos en íconos, ornamentos, divisores o palabras enfatizadas.",
+      "**Don't** poner vino sobre carbón ni nude sobre crema.",
+      "**Don't** poner sombra a contenedores o tarjetas, incluida la invitación de evento.",
+      "**Don't** usar el serif display en párrafos, botones o precios, ni en pesos distintos de 500; tampoco volver a un didone de trazos finos ilegibles.",
+      "**Don't** poner fotos en esquinas rectas, círculos, arcos u otras formas; fuera de las fotos a sangre de portada y cierre, el marco de 1rem es el único.",
+      "**Don't** usar vino u hueso como fondo fuera de su banda (cierre y galería); el velo vino de la portada es un tinte de la foto, no un fondo.",
+      "**Don't** añadir más animaciones de entrada; la portada tiene la única."
+    ]
+  }
+}
