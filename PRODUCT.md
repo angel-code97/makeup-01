@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro + Tailwind, sitio estático. Todo el contenido editable (servicios, precios, paquetes, horario, WhatsApp, redes) vive en `src/data/negocio.json` para poder cambiarlo sin tocar el diseño. Imágenes optimizadas con `astro:assets`. Hosting aún sin definir. Por ahora es versión de prueba: `<meta name="robots" content="noindex">`.
+Astro + Tailwind, sitio estático. Todo el contenido editable (servicios, precios, paquetes, horario, WhatsApp, redes) vive en `src/data/negocio.json` para poder cambiarlo sin tocar el diseño. Imágenes optimizadas con `astro:assets`. Hosting aún sin definir.
 
 ## Users
 
